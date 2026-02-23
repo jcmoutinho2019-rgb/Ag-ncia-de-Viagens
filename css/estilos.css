@@ -1,0 +1,341 @@
+/* =============================================
+   1. RESET E BASE
+   ============================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    color: #333;
+    background-color: #f5f5f5;
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =============================================
+   2. LIMITADOR DE LARGURA
+   ============================================= */
+.limitador {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 0; /* Padding vertical padrão */
+}
+
+/* Regra: Telas até 1100px -> largura de 90% */
+@media (max-width: 1100px) {
+    .limitador {
+        width: 90%;
+    }
+}
+
+/* =============================================
+   3. TOPO (HEADER)
+   ============================================= */
+header {
+    background-color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.header-conteudo img {
+    width: 28px;
+    height: 28px;
+}
+
+.header-conteudo span {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #6a0dad;
+}
+
+/* =============================================
+   4. SEÇÃO FORMULÁRIO (HERO)
+   ============================================= */
+.secao-formulario {
+    background-image: url('../imagens/bahia.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.secao-formulario h1 {
+    color: #fff;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    font-weight: 300;
+}
+
+.formulario {
+    background-color: #fff;
+    width: 100%;
+    max-width: 650px;
+    border-radius: 10px;
+    overflow: hidden; /* Garante que a faixa roxa respeite o arredondamento */
+    padding: 0 30px 30px 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Faixa Roxa (Pseudo-elemento) */
+.formulario::before {
+    content: "✈ Solicitar um orçamento";
+    display: block;
+    background-color: #6a0dad;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 700;
+    /* Neutraliza o padding lateral do pai para tocar as bordas */
+    margin: 0 -30px 20px -30px; 
+}
+
+.formulario h2 {
+    margin-bottom: 20px;
+    font-weight: 300;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Técnica data-label */
+.campo-grupo {
+    margin-bottom: 15px;
+}
+
+.campo-grupo label::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.campo-grupo input:not([type="radio"]):not([type="checkbox"]),
+.campo-grupo select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+/* Realça campos obrigatórios que ainda não foram preenchidos corretamente */
+.campo-grupo input:invalid:not(:placeholder-shown) {
+    border-color: #e74c3c;
+}
+
+/* Mostra um feedback positivo quando o campo está ok */
+.campo-grupo input:valid {
+    border-color: #2ecc71;
+}
+
+.campo-datas, .campo-selects {
+    display: flex;
+    gap: 15px;
+}
+
+.campo-datas label, .campo-selects label {
+    flex: 1;
+}
+
+.campo-radio, .campo-checkbox {
+    margin: 20px 0;
+}
+
+.campo-radio label, .campo-checkbox label {
+    margin-right: 15px;
+    font-size: 0.9rem;
+}
+
+.btn-orcamento {
+    background-color: #6a0dad;
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.btn-orcamento:hover {
+    background-color: #4b097a;
+}
+
+/* =============================================
+   5. ÁREA DE OFERTAS
+   ============================================= */
+.secao-ofertas h2 { font-size: 2rem; font-weight: 300; margin-bottom: 5px; }
+.secao-ofertas p { margin-bottom: 30px; }
+
+.ofertas-container {
+    display: flex;
+    gap: 15px;
+}
+
+.oferta-destaque, .ofertas-menores {
+    flex: 1;
+}
+
+.ofertas-menores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+figure {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    padding: 10px;
+    font-size: 0.9rem;
+}
+
+/* =============================================
+   6. EXPLORE A NATUREZA (ANÚNCIOS)
+   ============================================= */
+.natureza h2 { font-size: 1.8rem; font-weight: 300; }
+.natureza h3 { font-size: 1.1rem; font-weight: 300; color: #777; margin-bottom: 30px; }
+
+.natureza-container {
+    display: flex;
+    gap: 20px;
+}
+
+.natureza-item {
+    flex: 1;
+    background-color: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.natureza-item h4 { padding: 15px 15px 5px; font-weight: 400; }
+.natureza-item p { padding: 0 15px 15px; color: #6a0dad; font-weight: 600; }
+
+/* =============================================
+   7. RODAPÉ
+   ============================================= */
+footer {
+    background-color: #6a0dad;
+    color: #fff;
+    padding: 20px 0;
+}
+
+.footer-conteudo {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-bloco {
+    width: 250px;
+}
+
+.footer-bloco h3 { margin-bottom: 20px; font-weight: 400; font-size: 1.2rem; }
+.footer-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.9rem; }
+.footer-item img { width: 18px; filter: brightness(0) invert(1); }
+
+/* =============================================
+   8. RESPONSIVIDADE (MEDIA QUERIES)
+   ============================================= */
+
+/* TELAS ATÉ 768px */
+@media (max-width: 768px) {
+    .btn-orcamento { width: 100%; }
+
+    /* Ofertas: Flex vertical e altura 100% no container */
+    .ofertas-container {
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .ofertas-menores {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Figures: 100% largura, 225px altura e margem superior */
+    .ofertas-container figure, 
+    .ofertas-menores figure {
+        width: 100%;
+        height: 225px;
+        margin-top: 15px;
+    }
+
+    /* Natureza: Flex vertical */
+    .natureza-container {
+        flex-direction: column;
+    }
+
+    .natureza-item {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    /* Rodapé: Flex vertical centralizado */
+    .footer-conteudo {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-bloco {
+        width: 250px; /* Largura conforme especificação */
+        margin-bottom: 40px;
+    }
+
+    .footer-item { justify-content: center; }
+}
+
+/* TELAS ATÉ 540px */
+@media (max-width: 540px) {
+    /* Form areas: Flex vertical */
+    .campo-datas, .campo-selects {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    /* Elementos selecionados com 100% largura */
+    .campo-grupo input, .campo-grupo select {
+        width: 100%;
+    }
+}
